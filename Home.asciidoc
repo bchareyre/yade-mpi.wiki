@@ -43,8 +43,11 @@ TODO (preliminary):
 - implement intersect(A,B) based on ISCollider
 
 NEXT STEPS:
+
 I- methods to define/update the subdomains efficiently (load balancing)
+
 II- benchmark on HPC
+
 III- make all this transparent to the user so that instead of running 'mpiexec -n N python script.py' yade will spawn pools of mpi workers internally. Ultimately the difference between a single-thread script and a mpi script could be just the replace of "O.run" by "O.mpiRun". 
 
 ==========  EXAMPLE SCRIPT  ==========
