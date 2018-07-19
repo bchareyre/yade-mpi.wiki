@@ -1,18 +1,16 @@
-Welcome to the yade-mpi wiki!
-
 This page is a draft outline of the ideas behind this yade-mpi branch.
 
-Objective: implement domain decomposition for load distribution through mpi4py
+*Objective*: implement domain decomposition for load distribution through mpi4py
 
-Definitions and rules:
+*Definitions and rules (can still be discussed and changed)*:
 
 1- a subdomain is a set of bodies + the bounding box of this set
 
 2- a body is owned by only one primary subdomain but it may have images in other subdomains
 
-3- the time integration of one subdomain is assigned one mpi thread, it results in updating the motion of all bodies in the subdomain, but not the images of particles from other subdomains
+3- the time integration of one subdomain is assigned one mpi worker, it results in updating the motion of all bodies assigned to the subdomain
 
-4- a subdomain 'A' can return subsets of bodies which are in potential interaction with another 'B' subdomain. The subset is obtained by intersecting the bounding box of B with the bounding boxes of all 'A' bodies.
+4- a subdomain 'A' can return subsets of bodies which are in potential interaction with another 'B' subdomain. The subset is obtained by intersecting the bounding box of B with the bounding boxes of all 'A'-bodies.
 
 5- The above subset is called intersect(A,B). Note: intersect(A,B)!=intersect(B,A) since the intersection is always a subset of the first argument.
 
@@ -20,12 +18,13 @@ Definitions and rules:
 
 7- the same is true for intersect(B,A): A computes all interactions on A-bodies (including A-A and A-B interactions).
 
-8- as (bad) a consequence of 6-7 all A-B interactions are calculated twice (i.e. by two different different threads)
+8- as a (bad) consequence of 6-7 all A-B interactions are calculated twice (i.e. by two different different threads)
 
 9- as (good) consequence of 6-7 there is only one synchronization per time iteration which corresponds to updating in  B the image particles from A, and in A the image particles from B. There is no synchronization of forces, which would require an additional synchronization per time iteration. 
 
 10- remark: it is probably also possible to do the opposite: synchronize only forces and let the motion of image A-particles be integrated by B (same motion integrated by multiple threads).
 
+*Preliminary steps*
 Preliminary steps listed below aim at making the manipulation of Yade objects and containers easy with mpi4py, for later implementation and optimization.
 
 DONE:
@@ -38,17 +37,19 @@ TODO (preliminary):
 
 - the scene (O._sceneObj) and O.interactions needs to go through messages as well
 
-- implement bound dispatching for subdomains
+- implement bound dispatching for subdomains (make subdomain a Body?)
 
 - implement intersect(A,B) based on ISCollider
 
-NEXT STEPS:
+*Next steps*:
 
 I- methods to define/update the subdomains efficiently (load balancing)
 
-II- benchmark on HPC
+II- benchmark/improvement on HPC
 
-III- make all this transparent to the user so that instead of running 'mpiexec -n N python script.py' yade will spawn pools of mpi workers internally. Ultimately the difference between a single-thread script and a mpi script could be just the replace of "O.run" by "O.mpiRun". 
+III- make all the above transparent to the user so that instead of running 'mpiexec -n N python script.py' yade will spawn pools of mpi workers internally. Ultimately the difference between a single-thread script and a mpi script could just be the replacement of "O.run" by "O.mpiRun", triggering automatic domain decomposition. 
+
+Note: I+II will be a topic for a 'Hackaton' planned in early 2019, in relation with people handling the Grenoble HPC facility.
 
 ==========  EXAMPLE SCRIPT  ==========
 
