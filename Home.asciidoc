@@ -54,7 +54,8 @@ Note: I+II will be a topic for a 'Hackaton' planned in early 2019, in relation w
 ==========  EXAMPLE SCRIPT  ==========
 
 
-```# mpiexec -n 2 python script.py
+```
+# mpiexec -n 2 python script.py
 
 import sys
 from os.path import expanduser
