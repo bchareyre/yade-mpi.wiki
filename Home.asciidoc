@@ -59,7 +59,7 @@ If MPI goes through python it implies that we will always O.run(1,1) in some loo
 
 [1] https://github.com/yade/trunk/blob/2509bb5e245f9e296ea3f08c1b25d8f86c0f82ef/py/wrapper/yadeWrapper.cpp#L642
 
-EDIT: 
+EDIT: does O.step() make this comment irrelevant?
 
 ==========  EXAMPLE SCRIPT  ==========
 
