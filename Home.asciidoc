@@ -51,6 +51,12 @@ III- make all the above transparent to the user so that instead of running 'mpie
 
 Note: I+II will be a topic for a 'Hackaton' planned in early 2019, in relation with people handling the Grenoble HPC facility.
 
+
+*Various comments*
+
+If MPI goes through python it implies that we will always O.run(1,1) in some loops. The issue is putting O.run(1,1) in a loop is much slower than O.run(N,1), and this is linked to this[1] critical line  where a cycle time is defined. The current 40ms of yade is much too long. For less than 1e3 bodies it is actually the dominating all other things. This is decreased to 0.1ms in yade-mpi. Is there a risk of keeping the python thread over-busy checking all the time?
+[1] https://github.com/yade/trunk/blob/2509bb5e245f9e296ea3f08c1b25d8f86c0f82ef/py/wrapper/yadeWrapper.cpp#L642
+
 ==========  EXAMPLE SCRIPT  ==========
 
 
