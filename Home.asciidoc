@@ -33,13 +33,13 @@ DONE:
 
 - make bodyContainer a YADE_CLASS so that it can also go through mpi messages (https://github.com/bchareyre/yade-mpi/commit/6d822c71137fa7f84b2324e950a7c041d0108bc8), "O.bodies.rawBodies" gives read/write access to the underlying container
 
-TODO (preliminary):
-
 - the scene (O._sceneObj) and O.interactions needs to go through messages as well
 
 - implement bound dispatching for subdomains (make subdomain a Body?)
 
 - implement intersect(A,B) based on ISCollider
+
+- set up a concrete example with arbitrary number of particle and subdomain
 
 *Next steps*:
 
